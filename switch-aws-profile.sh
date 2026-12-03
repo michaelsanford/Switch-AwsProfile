@@ -366,7 +366,7 @@ sap_main() {
                 action=char
             fi
         elif [[ $key == 's' || $key == 'S' ]]; then
-            action=sort
+            action="sort"
         elif [[ $key == '/' ]]; then
             action=filter
         fi
@@ -383,7 +383,7 @@ sap_main() {
             pagedown) (( selected += page_jump )); (( selected >= count )) && selected=$(( count - 1 )) ;;
             home)     selected=0 ;;
             end)      selected=$(( count - 1 )) ;;
-            sort)     rebuild=sort ;;
+            sort)     rebuild="sort" ;;
             filter)   filter_mode=1 ;;
             char)     filter+="$key"; rebuild=filter ;;
             backspace)
